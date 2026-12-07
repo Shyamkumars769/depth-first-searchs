@@ -76,8 +76,7 @@ F H <BR>
 <hr>
 ['A', 'B', 'E', 'D', 'C', 'G', 'F', 'H']
 
-<h3>Output:</h3>
-<img width="1387" height="267" alt="image" src="https://github.com/user-attachments/assets/79e55d17-7a36-4920-b71d-e8d006fc3eba" />
+<hr>
 
 <hr>
 <h3>Sample Input</h3>
@@ -93,10 +92,43 @@ F H <BR>
 <hr>
 ['0', '1', '2', '3', '4']
 
-<h3>Output:</h3>
-<img width="1426" height="178" alt="image" src="https://github.com/user-attachments/assets/21edab40-2833-4d91-a3b9-92fb17ee56cb" />
+
+## CODE:
+```
+from collections import defaultdict
+
+def dfs(graph, start, visited, path):
+    path.append(start)
+    visited[start] = True
+    for neighbour in graph[start]:
+        # recursively visit unvisited neighbours
+        if not visited[neighbour]:
+            dfs(graph, neighbour, visited, path)
+    return path
+
+# create graph
+graph = defaultdict(list)
+n, e = map(int, input("Enter number of vertices and edges: ").split())
+
+for i in range(e):
+    u, v = input("Enter edge (u v): ").split()
+    graph[u].append(v)
+    graph[v].append(u)  # if the graph is undirected
+
+start = 'A'
+visited = defaultdict(bool)
+path = []
+
+traversedpath = dfs(graph, start, visited, path)
+print("DFS Traversal Path:", traversedpath)
+```
+
+## Output:
+
+<img width="925" height="248" alt="image" src="https://github.com/user-attachments/assets/a2f884fd-1c69-4d8b-ada0-e519b8040403" />
 
 <hr>
 <h3>Result:</h3>
 <hr>
-<p>Thus,a Graph was constructed and implementation of Depth First Search for the same graph was done successfully.</p>
+<p>Thus,a Graph was constructed and implementation of Breadth First Search for the same graph was done successfully.</p>
+
